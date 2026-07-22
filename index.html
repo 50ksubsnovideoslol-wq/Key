@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Key</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#3b82f6,#9333ea);
+    overflow:hidden;
+}
+
+.card{
+    width:340px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.2);
+    text-align:center;
+    color:white;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    animation:fadeIn .7s ease;
+}
+
+h1{
+    font-size:34px;
+    margin-bottom:20px;
+}
+
+.key{
+    background:rgba(255,255,255,.15);
+    border-radius:12px;
+    padding:14px;
+    font-size:20px;
+    margin-bottom:20px;
+    user-select:all;
+    letter-spacing:.5px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:white;
+    color:#4f46e5;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.25s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    background:#f3f3f3;
+}
+
+button:active{
+    transform:scale(.98);
+}
+
+#message{
+    margin-top:16px;
+    color:#8cffb4;
+    opacity:0;
+    transition:.35s;
+    font-weight:bold;
+}
+
+.show{
+    opacity:1 !important;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <h1>Key</h1>
+
+    <div class="key" id="keyText">Pandahubkey</div>
+
+    <button onclick="copyKey()">Copy Key</button>
+
+    <div id="message">Successfully copied!</div>
+</div>
+
+<script>
+function copyKey(){
+    const text = document.getElementById("keyText").textContent;
+
+    navigator.clipboard.writeText(text).then(() => {
+        const msg = document.getElementById("message");
+        msg.classList.add("show");
+
+        setTimeout(() => {
+            msg.classList.remove("show");
+        }, 2000);
+    });
+}
+</script>
+
+</body>
+</html>
